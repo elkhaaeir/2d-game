@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cfvmo8ll5pxfl"]
+
+[ext_resource type="Texture2D" uid="uid://qf7bi4gaw7hc" path="res://Assets-gameplay/Sprites-gameplay/karakter/ibu gambut.png" id="1_qhfoe"]
+[ext_resource type="Script" path="res://Features/Enemies/ibu_gambut.gd" id="2_boss"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f12eh"]
+atlas = ExtResource("1_qhfoe")
+region = Rect2(2, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjoow"]
+atlas = ExtResource("1_qhfoe")
+region = Rect2(42, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unpnj"]
+atlas = ExtResource("1_qhfoe")
+region = Rect2(82, 0, 40, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e1n45"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f12eh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjoow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unpnj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gwcng"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="DetectionShape"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="EncounterShape"]
+radius = 16.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1665519287]
+collision_layer = 4
+collision_mask = 768
+script = ExtResource("2_boss")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1115149175]
+sprite_frames = SubResource("SpriteFrames_e1n45")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121659833]
+shape = SubResource("CircleShape2D_gwcng")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("DetectionShape")
+
+[node name="EncounterArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EncounterArea"]
+shape = SubResource("EncounterShape")

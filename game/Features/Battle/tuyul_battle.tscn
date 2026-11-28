@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://stfxqr46nrt0"]
+
+[ext_resource type="PackedScene" uid="uid://cytlb4n340jnf" path="res://Features/Battle/battle_scene.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://e7t0crk32x2u" path="res://Features/Battle/tuyul_battle.gd" id="2_77ct1"]
+[ext_resource type="Texture2D" uid="uid://dd5kl00hm0sjh" path="res://Assets-Battle/Sprites-battle/Tuyul2.png" id="2_apymh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_csp5e"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.12156863, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[node name="BattleScene" unique_id=1794411846 instance=ExtResource("1_base")]
+script = ExtResource("2_77ct1")
+
+[node name="MessageFrame" parent="." index="1" unique_id=211175793]
+theme_override_styles/panel = SubResource("StyleBoxFlat_csp5e")
+
+[node name="Enemy" parent="." index="4" unique_id=1582633924]
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+texture = ExtResource("2_apymh")
+
+[node name="WeaponStatus" parent="PlayerStatus" parent_id_path=PackedInt32Array(442392641) index="2" unique_id=1383910920]
+visible = true
+
+[node name="EnemyName" parent="EnemyStatus" parent_id_path=PackedInt32Array(1137939985) index="0" unique_id=448653522]
+text = "Tuyul Liar"
+
+[node name="BattleUI" parent="." index="7" unique_id=926708285]
+offset_left = 27.0
+offset_top = -221.0
+offset_right = -25.0
+offset_bottom = -18.0
+
+[node name="Message" parent="BattleUI" index="0" unique_id=153055819]
+offset_left = 15.0
+offset_top = 16.0
+offset_right = -519.0
+offset_bottom = -16.0
+
+[node name="CenterContainer" parent="BattleUI" index="1" unique_id=2028328647]
+offset_left = -132.0
+offset_top = -45.0
+offset_right = -156.0
+offset_bottom = -45.0

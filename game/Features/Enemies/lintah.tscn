@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dvd2yppct016p"]
+
+[ext_resource type="Texture2D" uid="uid://bq168pv8ej4km" path="res://Assets-gameplay/Sprites-gameplay/karakter/lintah.png" id="1_2yido"]
+[ext_resource type="Script" uid="uid://0wf6bd3ku2hu" path="res://Features/Enemies/lintah.gd" id="2_lintah"]
+[ext_resource type="FontFile" uid="uid://cqb1hwgjj4ypu" path="res://Assets-menu/Font/Black Pixel.ttf" id="3_font"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cb6d4"]
+atlas = ExtResource("1_2yido")
+region = Rect2(84, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpbas"]
+atlas = ExtResource("1_2yido")
+region = Rect2(103, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gwcng"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb6d4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpbas")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ycni"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tb5xo"]
+radius = 36.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=536753283]
+collision_layer = 4
+collision_mask = 768
+script = ExtResource("2_lintah")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1580401192]
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_gwcng")
+frame_progress = 0.15833007
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1936951149]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_7ycni")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=97109747]
+position = Vector2(0, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1440200345]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_tb5xo")
+
+[node name="InteractionPrompt" type="Label" parent="." unique_id=1424741448]
+offset_left = -49.0
+offset_top = -42.0
+offset_right = 51.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+text = "[ENTER] Bertarung"
+horizontal_alignment = 1

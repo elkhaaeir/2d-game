@@ -1,0 +1,997 @@
+[gd_scene format=3 uid="uid://cytlb4n340jnf"]
+
+[ext_resource type="Script" uid="uid://b02sgjnuyob0u" path="res://Features/Battle/battle_scene.gd" id="1_jivg6"]
+[ext_resource type="Texture2D" uid="uid://b5bh08wk5su1x" path="res://Assets-Battle/Sprites-battle/bg battle 1.png" id="2_uhxxe"]
+[ext_resource type="Texture2D" uid="uid://bqnult6audc5o" path="res://Assets-Battle/Sprites-battle/Prbwo.png" id="3_ac02f"]
+[ext_resource type="FontFile" uid="uid://cqb1hwgjj4ypu" path="res://Assets-menu/Font/Black Pixel.ttf" id="4_o0tt1"]
+[ext_resource type="Texture2D" uid="uid://0qgvfbejim0u" path="res://Assets-Battle/Sprites-battle/icon_attack.png" id="5_35ige"]
+[ext_resource type="Texture2D" uid="uid://dntd3h1vujgd7" path="res://Assets-Battle/Sprites-battle/icon_defend.png" id="6_7hl7f"]
+[ext_resource type="Texture2D" uid="uid://ds6yb3787d7mg" path="res://Assets-Battle/Sprites-battle/icon_inventory.png" id="7_iey1f"]
+[ext_resource type="Texture2D" uid="uid://c73r5bsns5le" path="res://Assets-Battle/Sprites-battle/icon_run.png" id="8_wr6tc"]
+[ext_resource type="Script" uid="uid://b08x5v8el32lb" path="res://Features/Battle/hit_feedback.gd" id="9_8xpsi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unng1"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.12, 0.96)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uiqe1"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.94, 0.88, 0.72, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2gvb"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.94, 0.88, 0.72, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1il8f"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2, 0.22, 0.21, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkmdt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.36, 0.68, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.39, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8xrc"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2, 0.22, 0.21, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxpcf"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.36, 0.68, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.39, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rje4i"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d7p5n"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23apo"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vuic8"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kccra"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wx4t7"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vg1im"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgihm"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngey0"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iapbj"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vn2wt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0nbuc"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k51vx"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lr7x7"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_32w4o"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oygl0"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yck2r"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7sffb"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7aqn5"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2amu"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c24s7"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.12, 0.96)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vestd"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fi0r1"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gyv1"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16mf6"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryk7j"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmdv1"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ul4ev"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vetkk"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8jsus"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7s3c"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dvk15"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wcj3v"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66fkg"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqgat"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5e8m"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pex30"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.12, 0.96)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sv320"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp4e4"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37, 0.29, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.58, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v207y"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.31, 0.25, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1e3j"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.26, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uoq1n"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.88, 0.72, 1)
+
+[node name="BattleScene" type="Control" unique_id=1515368923]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jivg6")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1351880377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_uhxxe")
+
+[node name="MessageFrame" type="Panel" parent="." unique_id=211175793]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.6
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -226.0
+offset_right = 458.8
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_unng1")
+
+[node name="EnemyFrame" type="Panel" parent="." unique_id=494430158]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uiqe1")
+
+[node name="PlayerFrame" type="Panel" parent="." unique_id=1623223546]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 372.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j2gvb")
+
+[node name="Enemy" type="TextureRect" parent="." unique_id=1582633924]
+custom_minimum_size = Vector2(1080, 1080)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ac02f")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerStatus" type="VBoxContainer" parent="." unique_id=442392641]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = 360.0
+offset_bottom = 108.0
+theme_override_constants/separation = 4
+
+[node name="PlayerName" type="Label" parent="PlayerStatus" unique_id=2027657386]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.12, 0.13, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+text = "Player"
+
+[node name="PlayerHP" type="ProgressBar" parent="PlayerStatus" unique_id=270439147]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_1il8f")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nkmdt")
+value = 100.0
+show_percentage = false
+
+[node name="WeaponStatus" type="Label" parent="PlayerStatus" unique_id=1383910920]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.13, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+text = "Senjata Tidak Aktif"
+horizontal_alignment = 1
+
+[node name="EnemyStatus" type="VBoxContainer" parent="." unique_id=1137939985]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -388.0
+offset_top = 22.0
+offset_right = -28.0
+offset_bottom = 108.0
+grow_horizontal = 0
+theme_override_constants/separation = 4
+
+[node name="EnemyName" type="Label" parent="EnemyStatus" unique_id=448653522]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.12, 0.13, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+text = "Monster Sawit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyHP" type="ProgressBar" parent="EnemyStatus" unique_id=937826233]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_f8xrc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mxpcf")
+value = 100.0
+show_percentage = false
+
+[node name="BattleUI" type="Control" parent="." unique_id=926708285]
+z_index = 2
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -214.0
+offset_right = -16.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Message" type="Label" parent="BattleUI" unique_id=153055819]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 15.0
+offset_right = -503.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 32
+text = "Pilih tindakanmu!"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="BattleUI" unique_id=2028328647]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -145.0
+offset_top = -38.000015
+offset_right = -169.0
+offset_bottom = -51.33333
+scale = Vector2(1.5, 1.5)
+
+[node name="ActionMenu" type="GridContainer" parent="BattleUI/CenterContainer" unique_id=1973689674]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="AttackButton" type="Button" parent="BattleUI/CenterContainer/ActionMenu" unique_id=1425178482]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_rje4i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d7p5n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_23apo")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_vuic8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kccra")
+text = "ATTACK"
+icon = ExtResource("5_35ige")
+
+[node name="DefendButton" type="Button" parent="BattleUI/CenterContainer/ActionMenu" unique_id=137342819]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_wx4t7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vg1im")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rgihm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ngey0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_iapbj")
+text = "DEFEND"
+icon = ExtResource("6_7hl7f")
+
+[node name="ItemButton" type="Button" parent="BattleUI/CenterContainer/ActionMenu" unique_id=1890671524]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_vn2wt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0nbuc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k51vx")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lr7x7")
+theme_override_styles/focus = SubResource("StyleBoxFlat_32w4o")
+text = "ITEM"
+icon = ExtResource("7_iey1f")
+
+[node name="RunButton" type="Button" parent="BattleUI/CenterContainer/ActionMenu" unique_id=351512966]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_oygl0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yck2r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7sffb")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_7aqn5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_i2amu")
+text = "RUN"
+icon = ExtResource("8_wr6tc")
+
+[node name="InventoryPanel" type="Panel" parent="." unique_id=342232142]
+visible = false
+custom_minimum_size = Vector2(380, 220)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -145.0
+offset_right = 220.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c24s7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryPanel" unique_id=1920759034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="InventoryPanel/VBoxContainer" unique_id=1762361396]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+text = "INVENTORY"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ItemList" type="VBoxContainer" parent="InventoryPanel/VBoxContainer" unique_id=1665967257]
+layout_mode = 2
+
+[node name="MedkitButton" type="Button" parent="InventoryPanel/VBoxContainer/ItemList" unique_id=1026503657]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_vestd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fi0r1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gyv1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_16mf6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ryk7j")
+text = "Medkit x3"
+
+[node name="SenjataButton" type="Button" parent="InventoryPanel/VBoxContainer/ItemList" unique_id=716216755]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pmdv1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ul4ev")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vetkk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8jsus")
+theme_override_styles/focus = SubResource("StyleBoxFlat_j7s3c")
+text = "Senjata x2"
+
+[node name="CloseButton" type="Button" parent="InventoryPanel/VBoxContainer" unique_id=1151665660]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_dvk15")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wcj3v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_66fkg")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nqgat")
+theme_override_styles/focus = SubResource("StyleBoxFlat_o5e8m")
+text = "CLOSE"
+
+[node name="BattleResult" type="Panel" parent="." unique_id=813065828]
+visible = false
+custom_minimum_size = Vector2(400, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pex30")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BattleResult" unique_id=1973524473]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ResultTitle" type="Label" parent="BattleResult/VBoxContainer" unique_id=332944839]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+text = "BATTLE FINISHED"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResultMessage" type="Label" parent="BattleResult/VBoxContainer" unique_id=2136276196]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+text = "Pertarungan Selesai"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="BattleResult/VBoxContainer" unique_id=1262871722]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+theme_override_fonts/font = ExtResource("4_o0tt1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_sv320")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bp4e4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v207y")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_p1e3j")
+theme_override_styles/focus = SubResource("StyleBoxFlat_uoq1n")
+text = "KEMBALI"
+
+[node name="HitFeedback" type="Node" parent="." unique_id=1176080582]
+script = ExtResource("9_8xpsi")
