@@ -27,6 +27,7 @@ var player_position = Vector2.ZERO
 var respawn_position = Vector2.ZERO
 
 var defeated_enemies = []
+var loot_drops: Array = []
 var spoke_to_villager := false
 signal objective_changed
 var current_enemy_id = ""
@@ -50,6 +51,7 @@ func reset_run() -> void:
 	player_position = Vector2.ZERO
 	respawn_position = Vector2.ZERO
 	defeated_enemies.clear()
+	loot_drops.clear()
 	spoke_to_villager = false
 	current_enemy_id = ""
 	current_enemy_type = "green_monster"
@@ -72,6 +74,9 @@ func finish_battle(victory):
 	if victory:
 		if not defeated_enemies.has(current_enemy_id):
 			defeated_enemies.append(current_enemy_id)
+			var roll = randi_range(1, 100)
+			var kind = "medkit" if roll <= 40 else ("oxygen" if roll <= 80 else "weapon")
+			loot_drops.append({"id": current_enemy_id, "scene": current_level_path, "position": player_position + Vector2(30, 0), "type": kind})
 			objective_changed.emit()
 
 func complete_villager_dialogue() -> void:
@@ -98,6 +103,9 @@ func update_player_hud():
 	PlayerHUD.update_hud()
 
 func add_item(item_type: String, amount := 1) -> bool:
+	if item_type == "weapon":
+		senjata_count += amount
+		return true
 	if item_type == "medkit":
 		if medkit_count >= medkit_capacity:
 			return false

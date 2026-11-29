@@ -63,6 +63,15 @@ func _ready():
 	_create_controls_hint()
 	_create_objective_ui()
 	_create_oxygen_warning()
+	for drop in GameManager.loot_drops:
+		if drop.scene == get_tree().current_scene.scene_file_path:
+			var pickup = load("res://Features/Items/medkit_pickup.tscn" if drop.type == "medkit" else "res://Features/Items/item_pickup.tscn").instantiate()
+			pickup.item_type = drop.type
+			pickup.loot_id = drop.id
+			get_tree().current_scene.add_child.call_deferred(pickup)
+			pickup.position = drop.position
+			if drop.type == "weapon":
+				pickup.get_node("Icon").texture = load("res://Assets-Battle/Sprites-battle/icon_attack.png")
 
 
 func _unhandled_input(_event: InputEvent):
@@ -70,9 +79,10 @@ func _unhandled_input(_event: InputEvent):
 
 		var interactions = interaction_area.get_overlapping_areas()
 
-		if interactions.size() > 0:
-			interactions[0].action()
-			return
+		for interaction in interactions:
+			if interaction.has_method("action"):
+				interaction.action()
+				return
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("jump") and is_on_floor():
@@ -116,8 +126,12 @@ func _process(delta):
 			if InventoryArea.visible:
 				InventoryArea.update_inventory()
 
-		if GameManager.oxygen <= 0:
+		elif GameManager.oxygen <= 0:
 			GameManager.oxygen = 0
+			GameManager.player_hp = maxi(0, GameManager.player_hp - 5)
+			PlayerHUD.update_hud()
+			if GameManager.player_hp > 0:
+				continue
 			GameManager.player_game_over = true
 			GameManager.game_over_reason = "oxygen"
 
@@ -223,8 +237,10 @@ func _create_oxygen_warning() -> void:
 
 func _update_oxygen_warning() -> void:
 	if is_instance_valid(oxygen_warning):
-		oxygen_warning.visible = GameManager.oxygen > 0 and GameManager.oxygen <= 30
+		oxygen_warning.visible = GameManager.oxygen <= 30
 		oxygen_warning.text = "OKSIGEN MENIPIS! Gunakan tabung oksigen [2]." if GameManager.oxygen_count > 0 else "OKSIGEN MENIPIS! Cari tabung oksigen."
+		if GameManager.oxygen <= 0:
+			oxygen_warning.text = "OKSIGEN HABIS! HP berkurang. Gunakan oksigen [2]."
 
 func _create_horror_atmosphere() -> void:
 	var scene_path := get_tree().current_scene.scene_file_path
