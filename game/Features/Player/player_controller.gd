@@ -22,9 +22,12 @@ var objective_label: Label
 var objective_notice: Label
 var notice_timer := 0.0
 var oxygen_warning: Label
+var dialogue_active := false
 
 
 func _ready():
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	if not GameManager.returning_from_battle and get_parent().get_node_or_null("RespawnPoint") == null:
 		GameManager.set_respawn_point(global_position)
 
@@ -75,6 +78,8 @@ func _ready():
 
 
 func _unhandled_input(_event: InputEvent):
+	if dialogue_active:
+		return
 	if Input.is_action_just_pressed("dialogue"):
 
 		var interactions = interaction_area.get_overlapping_areas()
@@ -85,6 +90,8 @@ func _unhandled_input(_event: InputEvent):
 				return
 
 func _input(event: InputEvent) -> void:
+	if dialogue_active:
+		return
 	if event.is_action_pressed("jump") and is_on_floor():
 		velocity.y = jump_power * jump_multiplier
 
@@ -98,7 +105,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
-	direction = Input.get_axis("move_left", "move_right")
+	direction = 0 if dialogue_active else Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x = direction * speed * speed_multiplier
 	else:
@@ -107,6 +114,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_interaction_hint()
 	_update_footsteps(delta)
+
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	dialogue_active = true
+	velocity.x = 0
+	set_collision_mask_value(10, true)
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	dialogue_active = false
 
 func _process(delta):
 	_update_oxygen_warning()

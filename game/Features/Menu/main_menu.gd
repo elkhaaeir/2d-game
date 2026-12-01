@@ -45,31 +45,17 @@ func _start_chapter(chapter: int) -> void:
 func _on_start_button_pressed() -> void:
 	_hide_all_panels(); start_menu.visible = true
 func _on_option_button_pressed() -> void:
-	_hide_all_panels(); options.visible = true
+	PauseManager.pause_ui.open_main_settings()
 func _on_exit_button_pressed() -> void:
-	var confirmation := ConfirmationDialog.new()
-	confirmation.title = "Exit"
-	confirmation.dialog_text = "Are you sure you want to exit?"
-	confirmation.ok_button_text = "Yes"
-	confirmation.cancel_button_text = "No"
-	add_child(confirmation)
-	confirmation.confirmed.connect(get_tree().quit)
-	confirmation.canceled.connect(confirmation.queue_free)
-	confirmation.popup_centered()
+	$ExitConfirmation.show()
+
+func _on_exit_confirmed() -> void:
+	get_tree().quit()
 func _on_return_button_pressed() -> void: _show_main_menu()
 func _on_return_menu_pressed() -> void: _show_main_menu()
 func _on_new_game_pressed() -> void:
 	if ProgressManager.has_progress():
-		var confirmation := ConfirmationDialog.new()
-		confirmation.title = "Permainan Baru"
-		confirmation.dialog_text = "Mulai dari awal? Progres chapter yang tersimpan akan direset."
-		confirmation.ok_button_text = "Mulai Baru"
-		confirmation.cancel_button_text = "Batal"
-		add_child(confirmation)
-		confirmation.confirmed.connect(_start_new_game)
-		confirmation.confirmed.connect(confirmation.queue_free)
-		confirmation.canceled.connect(confirmation.queue_free)
-		confirmation.popup_centered()
+		$NewGameConfirmation.popup_centered()
 		return
 	_start_new_game()
 

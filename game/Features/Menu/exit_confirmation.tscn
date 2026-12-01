@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://gjrqmbyqgyrv"]
+
+[ext_resource type="Script" uid="uid://bucpgx0r78s6o" path="res://Features/Menu/exit_confirmation.gd" id="confirmation_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iym5a"]
+bg_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modus"]
+bg_color = Color(0.90588236, 0.8666667, 0.69411767, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uomgh"]
+bg_color = Color(0.49411765, 0.44705883, 0.23921569, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="ExitConfirmation" type="Control" unique_id=1197983165]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("confirmation_script")
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=425035834]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1181264749]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7764706)
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=373663317]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.532
+anchor_right = 0.5
+anchor_bottom = 0.532
+offset_left = -227.0
+offset_top = -71.73599
+offset_right = 228.0
+offset_bottom = 71.26401
+theme_override_constants/separation = 64
+
+[node name="Message" type="Label" parent="Content" unique_id=881713883]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+theme_override_constants/line_spacing = 2
+theme_override_constants/paragraph_spacing = 0
+theme_override_font_sizes/font_size = 32
+text = "Yakin ingin keluar dari game?"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Content" unique_id=1875952130]
+z_index = 2
+layout_mode = 2
+theme_override_constants/separation = 116
+alignment = 1
+
+[node name="Yes" type="Button" parent="Content/Buttons" unique_id=469793947]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Ya"
+
+[node name="Cancel" type="Button" parent="Content/Buttons" unique_id=704428615]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Tidak"
+
+[connection signal="pressed" from="Content/Buttons/Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="Content/Buttons/Cancel" to="." method="hide"]

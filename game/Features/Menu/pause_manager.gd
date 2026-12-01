@@ -12,6 +12,8 @@ func _ready() -> void:
 	get_tree().root.add_child.call_deferred(pause_ui)
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(pause_ui) and pause_ui.visible and (not pause_ui.awaiting_action.is_empty() or pause_ui.get_node("ExitConfirmation").visible):
+		return
 	if not event.is_action_pressed("game_settings") or event.is_echo():
 		return
 

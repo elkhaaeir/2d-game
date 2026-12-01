@@ -6,21 +6,42 @@ extends CanvasLayer
 @onready var sfx_slider: HSlider = $AudioSettings/VBoxContainer/SFXSlider
 @onready var controls_menu: Panel = $ControlsSettings
 var awaiting_action := ""
-const REMAPPABLE_ACTIONS := ["move_left", "move_right", "jump", "dialogue", "game_settings"]
-const ACTION_LABELS := {"move_left":"Gerak kiri", "move_right":"Gerak kanan", "jump":"Lompat", "dialogue":"Interaksi / lanjut dialog", "game_settings":"Menu jeda"}
+var from_main_menu := false
+var default_bindings := {}
+const REMAPPABLE_ACTIONS := ["move_left", "move_right", "move_down", "jump", "dialogue", "game_settings"]
+const ACTION_LABELS := {"move_left":"Gerak kiri", "move_right":"Gerak kanan", "move_down":"Turun", "jump":"Lompat", "dialogue":"Interaksi / lanjut dialog", "game_settings":"Menu jeda"}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 100
 	visible = false
+	for action in REMAPPABLE_ACTIONS:
+		default_bindings[action] = InputMap.action_get_events(action).duplicate(true)
 	_sync_audio_sliders()
 	_refresh_controls_labels()
 
 func open_pause() -> void:
+	from_main_menu = false
+	$ExitConfirmation.hide()
+	_set_main_mode(false)
 	visible = true
 	_show_pause_menu()
 
+func open_main_settings() -> void:
+	from_main_menu = true
+	$ExitConfirmation.hide()
+	_set_main_mode(true)
+	visible = true
+	_show_pause_menu()
+
+func _set_main_mode(main: bool) -> void:
+	$Settings/VBoxContainer/Buttons/Continue.text = "BACK" if main else "CONTINUE"
+	$Settings/VBoxContainer/Buttons/BackToMenu.visible = not main
+	$Settings/VBoxContainer/Buttons/Exit.visible = not main
+
 func close_pause() -> void:
+	awaiting_action = ""
+	$ExitConfirmation.hide()
 	visible = false
 
 func _show_pause_menu() -> void:
@@ -58,11 +79,11 @@ func _control_text(action: String) -> String:
 	var events := InputMap.action_get_events(action)
 	var key := "-"
 	if not events.is_empty(): key = events[0].as_text_physical_keycode()
-	return "%s: %s" % [ACTION_LABELS[action], key]
+	return key
 
 func _begin_remap(action: String, button: Button) -> void:
 	awaiting_action = action
-	button.text = "Tekan tombol baru… (Esc batal)"
+	button.text = "< Tekan tombol >"
 
 func _input(event: InputEvent) -> void:
 	if awaiting_action.is_empty() or not (event is InputEventKey) or not event.pressed or event.echo:
@@ -83,16 +104,26 @@ func _on_controls_pressed() -> void:
 
 func _refresh_controls_labels() -> void:
 	for action in REMAPPABLE_ACTIONS:
-		var button := controls_menu.get_node_or_null("VBoxContainer/" + action) as Button
+		var button := controls_menu.get_node_or_null("VBoxContainer/Scroll/Rows/" + action + "/Key") as Button
 		if button:
 			button.text = _control_text(action)
 
 func _on_remap_button_pressed(action: String) -> void:
-	var button := controls_menu.get_node_or_null("VBoxContainer/" + action) as Button
+	var button := controls_menu.get_node_or_null("VBoxContainer/Scroll/Rows/" + action + "/Key") as Button
 	if button:
 		_begin_remap(action, button)
 
+func _on_reset_binding_pressed(action: String) -> void:
+	awaiting_action = ""
+	InputMap.action_erase_events(action)
+	for event in default_bindings[action]:
+		InputMap.action_add_event(action, event)
+	_refresh_controls_labels()
+
 func _on_continue_pressed() -> void:
+	if from_main_menu:
+		close_pause()
+		return
 	if is_instance_valid(PauseManager):
 		PauseManager.close_pause()
 	else:
@@ -107,6 +138,9 @@ func _on_back_to_menu_pressed() -> void:
 		get_tree().change_scene_to_file("res://Features/Menu/main_menu.tscn")
 
 func _on_exit_pressed() -> void:
+	$ExitConfirmation.show()
+
+func _on_exit_confirmed() -> void:
 	get_tree().quit()
 
 func _on_audio_back_pressed() -> void:

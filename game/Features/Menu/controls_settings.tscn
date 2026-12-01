@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://d4erc3i1vsxh7"]
+
+[sub_resource type="StyleBoxFlat" id="background"]
+bg_color = Color(0.025, 0.025, 0.025, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.49411765, 0.44705883, 0.23921569, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iym5a"]
+bg_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modus"]
+bg_color = Color(0.90588236, 0.8666667, 0.69411767, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uomgh"]
+bg_color = Color(0.49411765, 0.44705883, 0.23921569, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="ControlsSettings" type="Panel" unique_id=1079361910]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("background")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=649618557]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.04
+anchor_right = 0.92
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1255230163]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+theme_override_font_sizes/font_size = 48
+text = "CONTROL SETTINGS"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="VBoxContainer" unique_id=620590546]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+theme_override_font_sizes/font_size = 16
+text = "Klik tombol untuk mengubah kontrol. Esc membatalkan."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="VBoxContainer" unique_id=53269386]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="VBoxContainer/Scroll" unique_id=1203492447]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Movement" type="Label" parent="VBoxContainer/Scroll/Rows" unique_id=810730097]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+theme_override_font_sizes/font_size = 24
+text = "PERGERAKAN"
+horizontal_alignment = 1
+
+[node name="move_left" type="HBoxContainer" parent="VBoxContainer/Scroll/Rows" unique_id=1002371417]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBoxContainer/Scroll/Rows/move_left" unique_id=1765104673]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+text = "Gerak kiri"
+
+[node name="Key" type="Button" parent="VBoxContainer/Scroll/Rows/move_left" unique_id=2118290810]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/pressed = SubResource("button")
+theme_override_styles/hover = SubResource("button")
+text = "Key"
+
+[node name="Reset" type="Button" parent="VBoxContainer/Scroll/Rows/move_left" unique_id=1282589174]
+custom_minimum_size = Vector2(115, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Reset"
+
+[node name="move_right" type="HBoxContainer" parent="VBoxContainer/Scroll/Rows" unique_id=325773257]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBoxContainer/Scroll/Rows/move_right" unique_id=1693996344]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+text = "Gerak kanan"
+
+[node name="Key" type="Button" parent="VBoxContainer/Scroll/Rows/move_right" unique_id=1424496832]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/pressed = SubResource("button")
+theme_override_styles/hover = SubResource("button")
+text = "Key"
+
+[node name="Reset" type="Button" parent="VBoxContainer/Scroll/Rows/move_right" unique_id=261860170]
+custom_minimum_size = Vector2(115, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Reset"
+
+[node name="move_down" type="HBoxContainer" parent="VBoxContainer/Scroll/Rows" unique_id=1896441215]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBoxContainer/Scroll/Rows/move_down" unique_id=302671442]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+text = "Turun"
+
+[node name="Key" type="Button" parent="VBoxContainer/Scroll/Rows/move_down" unique_id=1999146044]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/pressed = SubResource("button")
+theme_override_styles/hover = SubResource("button")
+text = "Key"
+
+[node name="Reset" type="Button" parent="VBoxContainer/Scroll/Rows/move_down" unique_id=1932087048]
+custom_minimum_size = Vector2(115, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Reset"
+
+[node name="jump" type="HBoxContainer" parent="VBoxContainer/Scroll/Rows" unique_id=1356198677]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBoxContainer/Scroll/Rows/jump" unique_id=943021191]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+text = "Lompat"
+
+[node name="Key" type="Button" parent="VBoxContainer/Scroll/Rows/jump" unique_id=535945140]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/pressed = SubResource("button")
+theme_override_styles/hover = SubResource("button")
+text = "Key"
+
+[node name="Reset" type="Button" parent="VBoxContainer/Scroll/Rows/jump" unique_id=1178289632]
+custom_minimum_size = Vector2(115, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Reset"
+
+[node name="Gameplay" type="Label" parent="VBoxContainer/Scroll/Rows" unique_id=941385598]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+theme_override_font_sizes/font_size = 24
+text = "GAMEPLAY"
+horizontal_alignment = 1
+
+[node name="dialogue" type="HBoxContainer" parent="VBoxContainer/Scroll/Rows" unique_id=37688745]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBoxContainer/Scroll/Rows/dialogue" unique_id=469373177]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+text = "Interaksi / dialog"
+
+[node name="Key" type="Button" parent="VBoxContainer/Scroll/Rows/dialogue" unique_id=1205019155]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/pressed = SubResource("button")
+theme_override_styles/hover = SubResource("button")
+text = "Key"
+
+[node name="Reset" type="Button" parent="VBoxContainer/Scroll/Rows/dialogue" unique_id=1713976741]
+custom_minimum_size = Vector2(115, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Reset"
+
+[node name="game_settings" type="HBoxContainer" parent="VBoxContainer/Scroll/Rows" unique_id=1382541834]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBoxContainer/Scroll/Rows/game_settings" unique_id=729331631]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68235296, 0.62352943, 0.36862746, 1)
+text = "Menu jeda"
+
+[node name="Key" type="Button" parent="VBoxContainer/Scroll/Rows/game_settings" unique_id=935081684]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/pressed = SubResource("button")
+theme_override_styles/hover = SubResource("button")
+text = "Key"
+
+[node name="Reset" type="Button" parent="VBoxContainer/Scroll/Rows/game_settings" unique_id=314404938]
+custom_minimum_size = Vector2(115, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "Reset"
+
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=1881588215]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_iym5a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uomgh")
+text = "BACK"

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bum6fqbqp2xxi" path="res://Features/Menu/music_control.gd" id="5_s8mfa"]
 [ext_resource type="Script" uid="uid://buxuogg72l0hf" path="res://Features/Menu/sfx_control.gd" id="6_s8mfa"]
 [ext_resource type="Script" uid="uid://v2hphg5sehli" path="res://Features/Menu/main_menu.gd" id="7_main_menu"]
+[ext_resource type="PackedScene" uid="uid://gjrqmbyqgyrv" path="res://Features/Menu/exit_confirmation.tscn" id="exit_scene"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b1lj4"]
 texture = ExtResource("1_s8mfa")
@@ -54,12 +55,6 @@ thickness = 6
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k17ts"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1vfm6"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gwcng"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1n45"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gusgu"]
 
 [node name="MainMenu" type="Control" unique_id=1516154691]
 layout_mode = 3
@@ -483,6 +478,21 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_l5uyn")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_8qj3r")
 text = "Back"
 
+[node name="ExitConfirmation" parent="." unique_id=1181557315 instance=ExtResource("exit_scene")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGameConfirmation" type="ConfirmationDialog" parent="." unique_id=992982617]
+title = "Permainan Baru"
+ok_button_text = "Mulai Baru"
+dialog_text = "Mulai dari awal? Progres chapter yang tersimpan akan direset."
+cancel_button_text = "Batal"
+
 [connection signal="pressed" from="MainMenu/VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MainMenu/VBoxContainer/option_button" to="." method="_on_option_button_pressed"]
 [connection signal="pressed" from="MainMenu/VBoxContainer/exit_button" to="." method="_on_exit_button_pressed"]
@@ -497,3 +507,5 @@ text = "Back"
 [connection signal="pressed" from="ChapterSelect/VBoxContainer/VBoxContainer2/Chapter3" to="." method="_on_chapter_3_pressed"]
 [connection signal="pressed" from="ChapterSelect/VBoxContainer/VBoxContainer2/Chapter4" to="." method="_on_chapter_4_pressed"]
 [connection signal="pressed" from="ChapterSelect/VBoxContainer/VBoxContainer2/Back" to="." method="_on_chapter_back_pressed"]
+[connection signal="confirmed" from="NewGameConfirmation" to="." method="_start_new_game"]
+[connection signal="confirmed" from="ExitConfirmation" to="." method="_on_exit_confirmed"]
