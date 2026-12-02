@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cv4r75xapj8yt"]
+
+[ext_resource type="Script" uid="uid://d1fhj7hq6j1hj" path="res://Features/Enemies/naga.gd" id="1_sws85"]
+[ext_resource type="Texture2D" uid="uid://ceyhjtwu6mxje" path="res://Assets-gameplay/Sprites-gameplay/arc 3/naga.png" id="2_83vem"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7q6d"]
+atlas = ExtResource("2_83vem")
+region = Rect2(0, 0, 61, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd8xv"]
+atlas = ExtResource("2_83vem")
+region = Rect2(61, 0, 61, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e1n45"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7q6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd8xv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gwcng"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="EncounterShape"]
+radius = 34.0147
+
+[node name="Naga" type="CharacterBody2D" unique_id=1665519287]
+collision_layer = 4
+collision_mask = 768
+script = ExtResource("1_sws85")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1115149175]
+sprite_frames = SubResource("SpriteFrames_e1n45")
+frame = 1
+frame_progress = 0.7347743
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121659833]
+position = Vector2(3, -6)
+shape = SubResource("CircleShape2D_gwcng")
+
+[node name="EncounterArea" type="Area2D" parent="." unique_id=1674961870]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EncounterArea" unique_id=2072184820]
+position = Vector2(2, -5)
+shape = SubResource("EncounterShape")

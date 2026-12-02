@@ -39,6 +39,8 @@ var player_game_over = false
 
 var game_over_reason = ""
 
+var has_key = false
+
 func reset_run() -> void:
 	player_max_hp = 100
 	player_hp = 100
@@ -59,6 +61,7 @@ func reset_run() -> void:
 	returning_from_battle = false
 	player_game_over = false
 	game_over_reason = ""
+	has_key = false
 
 func start_battle(player, enemy_id, enemy_type := "green_monster"):
 	current_level_path = get_tree().current_scene.scene_file_path

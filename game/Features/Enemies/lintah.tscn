@@ -22,7 +22,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_rpbas")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"new_animation",
 "speed": 5.0
 }]
 

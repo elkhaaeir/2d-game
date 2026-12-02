@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cfvmo8ll5pxfl"]
 
 [ext_resource type="Texture2D" uid="uid://qf7bi4gaw7hc" path="res://Assets-gameplay/Sprites-gameplay/karakter/ibu gambut.png" id="1_qhfoe"]
-[ext_resource type="Script" path="res://Features/Enemies/ibu_gambut.gd" id="2_boss"]
+[ext_resource type="Script" uid="uid://bbxkk44ete07o" path="res://Features/Enemies/ibu_gambut.gd" id="2_boss"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f12eh"]
 atlas = ExtResource("1_qhfoe")
@@ -52,16 +52,14 @@ sprite_frames = SubResource("SpriteFrames_e1n45")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121659833]
 shape = SubResource("CircleShape2D_gwcng")
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1598591991]
 collision_layer = 0
-collision_mask = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1808732398]
 shape = SubResource("DetectionShape")
 
-[node name="EncounterArea" type="Area2D" parent="."]
+[node name="EncounterArea" type="Area2D" parent="." unique_id=1674961870]
 collision_layer = 0
-collision_mask = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EncounterArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EncounterArea" unique_id=2072184820]
 shape = SubResource("EncounterShape")

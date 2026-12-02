@@ -18,7 +18,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	start_x = global_position.x
-	sprite.play("default")
+	sprite.play("animation")
 	prompt.hide()
 	area.body_entered.connect(_on_body_entered)
 	area.body_exited.connect(_on_body_exited)
@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = patrol_speed * direction
 	if not is_on_floor():
 		velocity.y += get_gravity().y * delta
-	sprite.flip_h = direction > 0
+	sprite.flip_h = direction > -0
 	move_and_slide()
 
 func _process(_delta: float) -> void:

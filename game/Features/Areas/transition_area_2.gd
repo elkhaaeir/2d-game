@@ -6,8 +6,13 @@ var transition_started := false
 func _on_body_entered(body: Node2D) -> void:
 	if transition_started or body.name != "Player":
 		return
+
 	if not GameManager.spoke_to_villager:
 		show_objective_blocked(body)
+		return
+
+	if not GameManager.has_key:
+		print("Kamu membutuhkan Key Item untuk melanjutkan!")
 		return
 
 	if not ResourceLoader.exists(NEXT_SCENE):

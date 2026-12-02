@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name PlayerController
 
-@export var speed = 10.0
+@export var speed = 16.0
 @export var jump_power = 10.0
 @onready var interaction_area: Area2D = $Direction/InteractionArea
 @onready var footsteps: AudioStreamPlayer = $Footsteps

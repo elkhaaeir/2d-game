@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cytlb4n340jnf" path="res://Features/Battle/battle_scene.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://e7t0crk32x2u" path="res://Features/Battle/tuyul_battle.gd" id="2_77ct1"]
 [ext_resource type="Texture2D" uid="uid://dd5kl00hm0sjh" path="res://Assets-Battle/Sprites-battle/Tuyul2.png" id="2_apymh"]
+[ext_resource type="AudioStream" uid="uid://b6wlos75qhblp" path="res://Features/Audio/ebunny-spiders-loop-374529.mp3" id="4_h3ekx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_csp5e"]
 content_margin_left = 8.0
@@ -45,10 +46,12 @@ offset_bottom = -18.0
 offset_left = 15.0
 offset_top = 16.0
 offset_right = -519.0
-offset_bottom = -16.0
 
 [node name="CenterContainer" parent="BattleUI" index="1" unique_id=2028328647]
 offset_left = -132.0
 offset_top = -45.0
 offset_right = -156.0
 offset_bottom = -45.0
+
+[node name="BattleMusic" parent="." index="11" unique_id=675088467]
+stream = ExtResource("4_h3ekx")

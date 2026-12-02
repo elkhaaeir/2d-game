@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ds6yb3787d7mg" path="res://Assets-Battle/Sprites-battle/icon_inventory.png" id="7_iey1f"]
 [ext_resource type="Texture2D" uid="uid://c73r5bsns5le" path="res://Assets-Battle/Sprites-battle/icon_run.png" id="8_wr6tc"]
 [ext_resource type="Script" uid="uid://b08x5v8el32lb" path="res://Features/Battle/hit_feedback.gd" id="9_8xpsi"]
+[ext_resource type="AudioStream" uid="uid://dftq8av6oa25j" path="res://Features/Audio/ebunny-dark-cathedral-532807.mp3" id="10_ybhyh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unng1"]
 content_margin_left = 8.0
@@ -995,3 +996,7 @@ text = "KEMBALI"
 
 [node name="HitFeedback" type="Node" parent="." unique_id=1176080582]
 script = ExtResource("9_8xpsi")
+
+[node name="BattleMusic" type="AudioStreamPlayer2D" parent="." unique_id=675088467]
+stream = ExtResource("10_ybhyh")
+volume_db = -8.0

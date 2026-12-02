@@ -28,7 +28,7 @@ extends Control
 @onready var result_title = $BattleResult/VBoxContainer/ResultTitle
 @onready var result_message = $BattleResult/VBoxContainer/ResultMessage
 @onready var back_button = $BattleResult/VBoxContainer/BackButton
-
+@onready var battle_music = $BattleMusic
 
 # ==================================
 # STATUS PERTARUNGAN
@@ -56,6 +56,7 @@ func _ready():
 	
 	PlayerHUD.hide_hud()
 	InventoryArea.hide()
+	_play_battle_music()
 
 	# Mengatur HP pemain dari GameManager
 	player_hp_bar.max_value = GameManager.player_max_hp
@@ -455,8 +456,9 @@ func _on_back_pressed():
 		GameManager.return_to_level()
 		return
 
+	
 	GameManager.finish_battle(battle_won)
-
+	battle_music.stop()
 	GameManager.return_to_level()
 
 func _configure_enemy() -> void:
@@ -478,7 +480,40 @@ func _configure_enemy() -> void:
 		enemy_max_hp = 55
 		enemy_damage = 7
 		enemy_portrait.texture = load("res://Assets-gameplay/Sprites-gameplay/tuyul.png")
+	elif GameManager.current_enemy_type == "zombie":
+		enemy_name.text = "Zombie"
+		enemy_max_hp = 55
+		enemy_damage = 7
+		enemy_portrait.texture = load("res://Assets-gameplay/Sprites-gameplay/arc 3/zombie.png")
+		$Background.texture = load("res://Assets-Battle/Sprites-battle/arc 2 battle.png")
+	elif GameManager.current_enemy_type == "naga":
+		enemy_name.text = "Naga"
+		enemy_max_hp = 230
+		enemy_damage = 15
+		enemy_portrait.texture = load("res://Assets-gameplay/Sprites-gameplay/arc 3/nagaHD.png")
+		$Background.texture = load("res://Assets-Battle/Sprites-battle/arc 2 battle.png")
 	else:
 		enemy_name.text = "Monster Sawit"
 		enemy_max_hp = 100
 		enemy_damage = 10
+		
+
+func _play_battle_music() -> void:
+	var music_path = ""
+
+	match GameManager.current_enemy_type:
+		"zombie":
+			music_path = "res://Features/Audio/ebunny-spiders-loop-374529.mp3"
+		"naga":
+			music_path = "res://Features/Audio/Finale.mp3"
+		"lintah":
+			music_path = "res://Features/Audio/ebunny-spiders-loop-374529.mp3"
+		"tuyul":
+			music_path = "res://Features/Audio/ebunny-spiders-loop-374529.mp3"
+		"ibu_gambut":
+			music_path = "res://Features/Audio/ebunny-dark-cathedral-532807.mp3"
+		_:
+			music_path = "res://Assets-Battle/Music/battle_default.ogg"
+
+	battle_music.stream = load(music_path)
+	battle_music.play()

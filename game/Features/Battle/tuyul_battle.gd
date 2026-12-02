@@ -28,7 +28,7 @@ extends Control
 @onready var result_title = $BattleResult/VBoxContainer/ResultTitle
 @onready var result_message = $BattleResult/VBoxContainer/ResultMessage
 @onready var back_button = $BattleResult/VBoxContainer/BackButton
-
+@onready var battle_music = $BattleMusic
 
 # ==================================
 # STATUS PERTARUNGAN
@@ -55,6 +55,7 @@ func _ready():
 	
 	PlayerHUD.hide_hud()
 	InventoryArea.hide()
+	battle_music.play()
 
 	# Mengatur HP pemain dari GameManager
 	player_hp_bar.max_value = GameManager.player_max_hp
@@ -448,7 +449,7 @@ func _on_back_pressed():
 		return
 
 	GameManager.finish_battle(battle_won)
-
+	battle_music.stop()
 	GameManager.return_to_level()
 
 func _configure_enemy() -> void:

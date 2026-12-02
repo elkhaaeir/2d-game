@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://dorv1c3b32q4a" path="res://Features/Interactions/dialogue/dialogue1.dialogue" id="10_j28hn"]
 [ext_resource type="PackedScene" uid="uid://dcmjbygmnc6rl" path="res://Features/Items/item_pickup.tscn" id="12_pickup"]
 [ext_resource type="PackedScene" uid="uid://4rrm064sd3gb" path="res://Features/Items/medkit_pickup.tscn" id="14_3j7hd"]
+[ext_resource type="PackedScene" uid="uid://dk7to6l5tuvub" path="res://Assets-gameplay/Scenes-gameplay/key_item.tscn" id="16_ojuge"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vwf77"]
 texture = ExtResource("1_6i3g1")
@@ -382,6 +383,7 @@ speed = 2.5
 jump_power = 10.0
 
 [node name="TransitionArea2" type="Area2D" parent="." unique_id=160974614]
+position = Vector2(-7, -2)
 script = ExtResource("7_thq08")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea2" unique_id=28438914]
@@ -396,5 +398,8 @@ position = Vector2(627, 212)
 
 [node name="OxygenPickup" parent="." unique_id=506845999 instance=ExtResource("12_pickup")]
 position = Vector2(367, 217)
+
+[node name="KeyItem" parent="." unique_id=1098047941 instance=ExtResource("16_ojuge")]
+position = Vector2(1044, 207)
 
 [connection signal="body_entered" from="TransitionArea2" to="TransitionArea2" method="_on_body_entered"]

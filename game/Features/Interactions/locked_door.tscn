@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bchg8yhgs1cev"]
+
+[ext_resource type="Texture2D" uid="uid://b0s6ffbl0a1ym" path="res://Assets-gameplay/Sprites-gameplay/arc 3/celldoor.png" id="1_j24md"]
+[ext_resource type="Script" uid="uid://8hfyfxshxymm" path="res://Features/Interactions/locked_door.gd" id="1_jiece"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(43.636368, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(53.333336, 18)
+
+[node name="LockedDoor" type="StaticBody2D" unique_id=147167697]
+script = ExtResource("1_jiece")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=262886588]
+position = Vector2(4.2632564e-14, 0)
+rotation = 1.5707964
+scale = Vector2(0.05, 0.059)
+texture = ExtResource("1_j24md")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1641124646]
+position = Vector2(-3.8146973e-06, 0)
+scale = Vector2(1.5, 1.9)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1920239212]
+position = Vector2(0, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=861146171]
+position = Vector2(0, -8)
+scale = Vector2(1.5, 1.9)
+shape = SubResource("RectangleShape2D_13qdw")

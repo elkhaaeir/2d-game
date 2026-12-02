@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dk7to6l5tuvub"]
+
+[ext_resource type="Script" uid="uid://bwa4cng4cecfe" path="res://Assets-gameplay/Scripts-gameplay/key_item.gd" id="1_dsv2h"]
+[ext_resource type="Texture2D" uid="uid://bych6nq371nf0" path="res://Assets-gameplay/Sprites-gameplay/Key 7 - BRONZE - frame0024.png" id="2_5tjcx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
+
+[node name="KeyItem" type="Area2D" unique_id=1098047941]
+script = ExtResource("1_dsv2h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=311102908]
+texture = ExtResource("2_5tjcx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1273381625]
+shape = SubResource("CapsuleShape2D_xrivr")

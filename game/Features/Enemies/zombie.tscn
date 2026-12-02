@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://jcntvxprflqr"]
+
+[ext_resource type="Script" uid="uid://d0d7l3s0nfkni" path="res://Features/Enemies/zombie.gd" id="1_rivl1"]
+[ext_resource type="Texture2D" uid="uid://bk6mm0i523rsp" path="res://Assets-gameplay/Sprites-gameplay/arc 3/mutant pekerja.png" id="2_kdh34"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bhg6"]
+atlas = ExtResource("2_kdh34")
+region = Rect2(0, 0, 16, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it78a"]
+atlas = ExtResource("2_kdh34")
+region = Rect2(16, 0, 16, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bhg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it78a")
+}],
+"loop": 1,
+"name": &"animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rpbas"]
+radius = 7.0
+height = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tb5xo"]
+radius = 19.104973
+
+[node name="Zombie" type="CharacterBody2D" unique_id=536753283]
+collision_layer = 4
+collision_mask = 768
+script = ExtResource("1_rivl1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1580401192]
+position = Vector2(-1, -11)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"animation"
+frame = 1
+frame_progress = 0.7168823
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1936951149]
+position = Vector2(-7, -10)
+shape = SubResource("CapsuleShape2D_rpbas")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=97109747]
+position = Vector2(0, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1440200345]
+position = Vector2(-6, -1)
+shape = SubResource("CircleShape2D_tb5xo")
